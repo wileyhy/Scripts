@@ -996,7 +996,7 @@ __exit_per_return_code_for_script__
 
 
 :;: "Parse input"
-  #>                      Buggy!  A few \break\s s\b \continue\s.
+  #>                      Buggy.  A few \break\s s\b \continue\s.
   #> Script Testing:
   #set -x #>
   : exit "${LINENO}" #>
@@ -2956,7 +2956,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/cd-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/cd-1.html#scrolltoc -- binary
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
 #
 #     # Mac
@@ -2993,7 +2993,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/command-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/command-1.html#scrolltoc -- binary
 #     # No shell built-in
 #
 #     # Mac
@@ -3063,7 +3063,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/echo-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/echo-1.html#scrolltoc -- binary
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
 #
 #     # Mac
@@ -3276,7 +3276,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/hash-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/hash-1.html#scrolltoc -- binary
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
 #
 #     # Mac
@@ -3482,7 +3482,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/pwd-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/pwd-1.html#scrolltoc -- binary
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
 #
 #     # Mac
@@ -3692,7 +3692,7 @@ exit 000
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
-#     https://docs.oracle.com/cd/E36784_01/html/E36870/test-1.html#scrolltoc -- binary!
+#     https://docs.oracle.com/cd/E36784_01/html/E36870/test-1.html#scrolltoc -- binary
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
 #
 #     # Mac
