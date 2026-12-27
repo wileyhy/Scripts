@@ -359,10 +359,10 @@ fi
 if ! dd if=/dev/zero bs="${target_file_size}" count=1 \
   >>"${target_file}"  2>/dev/null
 then
-  : "!f:$?:${LINENO}" #>
+  : "f:!:${LINENO}" #>
   printf '\dd\ failed; exiting.\n'
   exit "${LINENO}"
-#else : "!t:$?:${LINENO}" #>
+#else : "t:!:${LINENO}" #>
 fi
 
 # Output: pretty vs terse: For pretty output, print a header.
@@ -387,61 +387,61 @@ do
   :;: "Gather info"
   if ! stdout__command_v=$( command -v "${hH}" )
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     continue
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Is \\stdout__command_v\\ of non-zero length?" 
-  if [ -z "${stdout__command_v}" ] # (! -n)
+  if [ ! -n "${stdout__command_v}" ]
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     printf '#\tFile not found: <%s>\n' "${hH}"
     continue
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Get canonicalized pathname"
   if ! stdout__realpath_e=$( realpath -e "${stdout__command_v}" )
   then
-    : "f!:$?:${LINENO}" #>
-  #else : "t!:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   # Binary file must exist, and must have executable bit enabled.
   #
   :;: "Is \\stdout__realpath_e\\ of non-zero length?"
-  if [ -z "${stdout__realpath_e}" ] # (! -n)
+  if [ ! -n "${stdout__realpath_e}" ]
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     printf '#\t\tFile not found: <%s>\n' "${hH}"
     continue
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Is \\stdout__realpath_e\\ executable?"
   if [ ! -x "${stdout__realpath_e}" ]
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     printf '#\t\tExecutable file not found: <%s>\n' "${hH}"
     continue
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Get \\original_software_package\\ of found executable"
   if ! original_software_package=$( rpm -qf "${stdout__realpath_e}" )
   then
-    : "!f:$?:${LINENO}" #>
-  #else : "!t:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Is \\original_software_package\\ of non-zero length?"
-  if [ -z "${original_software_package}" ] # (! -n)
+  if [ ! -n "${original_software_package}" ]
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     printf '#\t\tOriginal software package not found: <%s>\n' "${hH}"
     continue
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Get basename of \\original_software_package\\"
@@ -451,9 +451,9 @@ do
       | sed 's,-[0-9]\+\..*.\(x86_64\|noarch\),,g'
     )
   then
-    : "!f:$?:${LINENO}" #>
+    : "f:!:${LINENO}" #>
     original_software_package_basename=${original_software_package}
-  #else : "!t:$?:${LINENO}" #>
+  #else : "t:!:${LINENO}" #>
   fi
 
   :;: "Re-define loop variable \hH\ with output of \\realpath\\"
@@ -462,7 +462,7 @@ do
 
   :;: "Turn off xtrace"
   case $- in
-    *x* ) : set +x ;; #<<< Remove \:\ after debugging! #>
+    *x* ) : set +x ;; #<<< Remove \:\ after debugging. #>
     * ) :;;
   esac
 
@@ -599,10 +599,10 @@ done
 :;: "Clean up"
 if ! rm -f -- "${target_file}"
 then
-  : "!f:$?:${LINENO}" #>
+  : "f:!:${LINENO}" #>
   printf '\rm\ failed; exiting.\n'
   exit "${LINENO}"
-#else : "!t:$?:${LINENO}" #>
+#else : "t:!:${LINENO}" #>
 fi
 
 # A verbose message
