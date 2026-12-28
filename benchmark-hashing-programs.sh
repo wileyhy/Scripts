@@ -3,7 +3,7 @@
 # shellcheck disable=SC2292,SC2311
 #
 #   Script is finished - 28 Oct 2026 WY
-    script_version="26.12.14"
+    script_version="2026.12.27"
 
 target_file_size=1024 # Size of the file to be hashed repeatedly.
 iterations=100        # Number of such iterations.
@@ -262,7 +262,7 @@ then
     # accept options in the form \-UZIt\ a series of if..fi\s would
     # be needed.
     case "${aA}" in
-      --[Hh]elp | --[Hh]* | -[Hh] | -*[Hh]* )
+      --[Hh]elp | --[Hh]* | -[Hh\?] | -*[Hh\?]* )
         #: "\\case\\ branch: --help"
         printf '%s\n' "${usage_message}"
         exit 1
@@ -273,15 +273,21 @@ then
           "${special_parameter_zero}" "${script_version=}"
         exit 1
         ;;
-      --terse | --t* | -t | -*t* )
+      --terse | --t* | -t )
         #: "\\case\\ branch: --terse"
         # Defined as \No\ in section on Variables, above
         enable_terse_output=Yes
         continue
         ;;
-      --insecure | --[Ii]* | -I | -*I*)
+      --insecure | --[Ii]* | -I )
         #: "\\case\\ branch: --insecure"
         use_insecure_hashes=Yes
+        continue
+        ;;
+      -*[It]* | -*[It]*[It]* )
+        enable_terse_output=Yes
+        use_insecure_hashes=Yes
+        continue
         ;;
       * )
         continue
