@@ -5,7 +5,7 @@
 #script_version=2026.12.27
 
 # This script is expecting as input the output of a hash digest
-# command, such as \sha256sum\.
+# command, such as \sum\. Intended to be written in POSIX-2024 \awk\.
 #
 #  Usage: echo 1234567890 | sha512sum | awk -f ./hash_to_integer.awk
 
@@ -67,12 +67,12 @@ BEGIN {
   # ^Note, no input; produces \qQ\, \rR\ and \sS\ as output.
 
   # Generate some pseudo-random numbers.
-  vV =  (  (srand( maxLen  % 2147483647 ) + 1 )  *  maxLen   + sS ) * \
-        (  (srand( nonRand % 2147483647 ) + 1 )  +  nonRand  * sS ) * \
-        (  (srand( uU      % 2147483647 ) + 1 )  *  uU       + sS )
-  wW =  (  (srand( maxLen  % 2147483647 ) + 1 )  +  maxLen   * sS ) * \
-        (  (srand( nonRand % 2147483647 ) + 1 )  *  nonRand  + sS ) * \
-        (  (srand( uU      % 2147483647 ) + 1 )  +  uU       * sS )
+  vV =  (  (srand( maxLen  % 2147483647 ) + 1 ) *  maxLen   + sS ) * \
+        (  (srand( nonRand % 2147483647 ) + 1 )  + nonRand *  sS ) * \
+        (  (srand( uU      % 2147483647 ) + 1 ) *  uU       + sS )
+  wW =  (  (srand( maxLen  % 2147483647 ) + 1 )  + maxLen  *  sS ) * \
+        (  (srand( nonRand % 2147483647 ) + 1 ) *  nonRand  + sS ) * \
+        (  (srand( uU      % 2147483647 ) + 1 )  + uU      *  sS )
 
   # Record values.
   xX_0 = get_value( rR, sS, uU, 1,  1   )
@@ -88,15 +88,15 @@ BEGIN {
   get_pseudo_random()
 
   # Generate some more pseudo-random numbers
-  aA =  (  (srand( maxLen  % 2147483647 ) + 1 )  +  maxLen   * sS ) * \
-        (  (srand( nonRand % 2147483647 ) + 1 )  *  nonRand  + sS ) * \
-        (  (srand( uU      % 2147483647 ) + 1 )  +  uU       * sS )
-  bB =  (  (srand( maxLen  % 2147483647 ) + 1 )  *  maxLen   + sS ) * \
-        (  (srand( nonRand % 2147483647 ) + 1 )  +  nonRand  * sS ) * \
-        (  (srand( uU      % 2147483647 ) + 1 )  *  uU       + sS )
-  cC =  (  (srand( maxLen  % 2147483647 ) + 1 )  +  maxLen   * sS ) * \
-        (  (srand( nonRand % 2147483647 ) + 1 )  *  nonRand  + sS ) * \
-        (  (srand( uU      % 2147483647 ) + 1 )  +  uU       * sS )
+  aA =  (  (srand( maxLen  % 2147483647 ) + 1 )  + maxLen  *  sS ) * \
+        (  (srand( nonRand % 2147483647 ) + 1 ) *  nonRand  + sS ) * \
+        (  (srand( uU      % 2147483647 ) + 1 )  + uU      *  sS )
+  bB =  (  (srand( maxLen  % 2147483647 ) + 1 ) *  maxLen   + sS ) * \
+        (  (srand( nonRand % 2147483647 ) + 1 )  + nonRand *  sS ) * \
+        (  (srand( uU      % 2147483647 ) + 1 ) *  uU       + sS )
+  cC =  (  (srand( maxLen  % 2147483647 ) + 1 )  + maxLen  *  sS ) * \
+        (  (srand( nonRand % 2147483647 ) + 1 ) *  nonRand  + sS ) * \
+        (  (srand( uU      % 2147483647 ) + 1 )  + uU      *  sS )
 
   # Record values.
   xX_4 = get_value( rR, sS, aA, 1,  1   )
