@@ -17,6 +17,10 @@ shopt -s nullglob
 shopt -s inherit_errexit
 
 
+# Notes,
+#   - Quotient=$((  Dividend / Divisor  ))
+
+
 ### Setup
 
 ## Traps
@@ -147,9 +151,7 @@ do
   then
     #: t #>
     divisor=$(
-      printf '%s\n' "${divisor}" \
-        | rev \
-        | sed 's/[^[:digit:]]//g'
+      printf '%s\n' "${divisor}" | rev | sed 's/[^[:digit:]]//g'
       )
   #else : f:$? #>
   fi
@@ -205,6 +207,8 @@ do
     exit "${LINENO}"
   #else : "!t:$?" #>
   fi
+
+    #declare -p dividend
 
   #:;: "Dividend must have at least 2 characters length."
   if (( 1 >= ${#dividend} ))
