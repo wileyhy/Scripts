@@ -14,4 +14,4 @@ fake-prng.bash
 
 hash-to-integer.awk
   - Generates a pseudo-random 512+ character integer from the output of a hash digest, eg, \sum\.
-  - Intended to be written in POSIX 2024 \awk\.
+  - Intended to be written in POSIX 2024 \awk\\.
