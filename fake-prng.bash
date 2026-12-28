@@ -146,7 +146,11 @@ do
   if [[ ${divisor} =~ ^(-|/[[:alnum:]]*/.*)$ ]]
   then
     #: t #>
-    divisor=""
+    divisor=$(
+      printf '%s\n' "${divisor}" \
+        | rev \
+        | sed 's/[^[:digit:]]//g'
+      )
   #else : f:$? #>
   fi
 
