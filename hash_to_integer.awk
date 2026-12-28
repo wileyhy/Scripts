@@ -7,7 +7,7 @@
 # This script is expecting as input the output of a hash digest
 # command, such as \sum\. Intended to be written in POSIX-2024 \awk\.
 #
-#  Usage: echo 1234567890 | sha512sum | awk -f ./hash_to_integer.awk
+#  Usage: echo 1234567890 | sum | awk -f ./hash_to_integer.awk
 
 
 ### User defined functions.
