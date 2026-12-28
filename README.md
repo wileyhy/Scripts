@@ -11,4 +11,7 @@ candr.sh
 
 fake-prng.bash
   - Generates a seven digit integer for creating unique-ish filenames.
-  - This script is not by any means at all whatsoever cryptographically secure.
+
+hash-to-integer.awk
+  - Generates a pseudo-random 512+ character integer from the output of a hash digest, eg, \sum\.
+  - Intended to be written in POSIX 2024 \awk\.
