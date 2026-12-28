@@ -116,8 +116,13 @@ BEGIN {
   #printf("%s\n", yY)
 
   # Truncate the integer to \maxLen\ and print.
-  zZ = substr( yY, 1, maxLen )
+  len = length(yY)
+  if(len > maxLen) {
+    diff = len - maxLen
+    zZ = substr( yY, diff)
+  } else {  
+    zZ = substr( yY, 1, maxLen )
+  }
   #printf("zZ:%s\n\n", zZ)
   printf("%s\n", zZ)
 }
-
