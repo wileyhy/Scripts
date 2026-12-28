@@ -198,7 +198,7 @@ do
   # an integer, or DNE.
 
   #:;: "Dividend should not be all zeros."
-  if (( dividend = 0 ))
+  if (( dividend == 0 ))
   then
     #: "!f:$?" #>
     echo error
