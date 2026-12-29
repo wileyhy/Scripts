@@ -2,7 +2,7 @@
 # candr.xtrace / canonicalize-dir.sh
 # shellcheck disable=SC2028,SC2268,SC2310,SC2329
 #
-script_version=26-12-18 # Script is incomplete & unfinished.
+script_version=2026-12-28 # Script is incomplete & unfinished.
 #
 \set -x #>
 \set -eu #>
@@ -4101,29 +4101,130 @@ exit 000
 #   # unset -- POSIX 2024 Special Built-in
 #     # POSIX 2008
 #     https://pubs.opengroup.org/onlinepubs/9699919799.2008edition/utilities/V3_chap02.html#unset
+#         unset [-fv] name
+#         - if no option is provided, name refers to a variable.
+#         - if no option is provided, and if no variable exists,
+#         then it\s unspecified whether \unset\ will effect a
+#         function.
+#         - Special Parameters cannot be unset.
 #
 #     # POSIX 2024
+#     https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#unset
+#         - same as 2008; some differing wording in description
 #
-#     # GNU -- NA in coreutils
+#     # GNU Bash -- NA in coreutils
 #     https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html#index-unset
+#         unset [-fnv] [name]
+#         - [-n] is for namerefs.
+#         - if no option is provided, name refers to a variable.
+#         - if no option is provided, and if no variable exists, then
+#         a \unset\ will attempt to affect a function of the same
+#         name. -- variation from POSIX.
+#         - Some shell variables may not be unset; exit code is
+#         relevant.
 #
 #     # IBM (AIX)
 #
 #     # Oracle (Solaris)
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/unset-1.html#scrolltoc -- binary?
+#         \sh\
+#           unset [name]...
+#           - no options
+#           - \unset\ "removes the corresponding variable or function
+#           value." 
+#           - "The variables PATH, PS1, PS2, MAILCHECK, and IF cannot
+#           be unset."
+#         \ksh88\
+#           unset [-f] name...
+#           - "When using unset, the variables specified by the list
+#           of names are unassigned, i.e., their values and
+#           attributes are erased."
+#             - It sounds like \unset\ with no args will affect
+#             variables.
+#           - "Unsetting ERRNO, LINENO, MAILCHECK, OPTARG, OPTIND,
+#           RANDOM, SECONDS, TMOUT, and _ removes their special
+#           meaning even if they are subsequently assigned."
+#         \ksh\
+#           +unset [-fnv] vname...
+#             - "For each name specified, unset unsets the variable,
+#             or function if \-f\ is specified, from the current
+#             shell execution environment."
+#             - no option means \-v\.
+#             - re \+\ symbol:
+#               - Error causes a script to abort
+#               - not a valid function name 
+#
 #     https://docs.oracle.com/cd/E36784_01/html/E36870/sh-1.html#scrolltoc -- shell built-in
+#       - A re-hash of the above oracle link.
 #
 #     # Mac
 #     https://ss64.com/mac/unset.html -- bash built-in
+#       unset [-fv] [name ...]
+#         - "-v   Each name refers to a shell variable.(default)"
+#           - Based on this, it seems that \unset\ without args will
+#           affect variables.
+#         - "If any of RANDOM, SECONDS, LINENO, HISTCMD, FUNCNAME,
+#         GROUPS, or DIRSTACK are unset, they lose their special
+#         properties, even if they are subsequently reset."
 #
 #     # Freebsd
-#     https://man.freebsd.org/cgi/man.cgi?query=unset&apropos=0&sektion=0&manpath=FreeBSD+15.1-RELEASE+and+Ports.quarterly&format=html
+#     https://man.freebsd.org/cgi/man.cgi?query=unset&apropos=0&sektion=0&manpath=FreeBSD+15.2-STABLE&format=html
+#       - Chart re builtins
+#           Command	 Standalone    csh(1)	 sh(1)
+#           unset     no            yes     yes
+#
+#     https://man.freebsd.org/cgi/man.cgi?query=sh&sektion=1&apropos=0&manpath=FreeBSD+15.2-STABLE
+#       unset [-fv] name ...
+#         - "The specified variables or functions are unset and
+#         unexported."
+#         - "If the -v option is specified or no options are given,
+#         the name arguments are treated as variable names."
+#         - if HISTFILE is unset, \~/.sh_history\ will be used.
+#         - if IFS is unset, its value reverts to \$' \t\n'\.
+#         - Re \cd\: "If CDPATH is unset, the current directory is
+#         searched."
+#         - Re \export\: "The only way to un-export a variable is to
+#         unset it."
+#         - Re \fc\: "If FCEDIT is null or unset, the value of the
+#         EDITOR variable is used.  If EDITOR is null or unset, ed(1)
+#         is used as the editor."
+#         - Re \getopts\: "If the first character of optstring is not
+#         a colon then OPTARG is unset, var is set to `?' and a
+#         diagnostic message is written to stderr."
 #
 #     # Netbsd
 #     https://man.netbsd.org/sh.1 -- shell built-in
+#       - Many features in common with FreeBSD \unset\.
+#       - Re \$!\: "If no background commands have yet been started
+#       by the shell, then ``!'' will be unset.  Once set, the value
+#       of ``!'' will be retained until another background command is
+#       started."
+#       - Re \getopts\: "If an option is not allowed for in the
+#       optstring, then OPTARG will be unset."
+#       - NetBSD \shift\ is quite different: it has a \popd\ /
+#       \pushd\ sort of functionality.
+#       - Re \unset\
+#         unset [-efvx] name ...
+#           - "If no flags are provided -v is assumed."
+#           - \-e\ is unexport and implies \-v\
+#           - \-x\ is unset and keep export attribute, and also
+#           implies \-v\
+#           - \-f\ unsets both variables and functions of the same
+#           name at the same time
+#           - the description is silent as to whether, with no
+#           options, \unset\ might also attempt to unset a function:
+#           probably not.
+#       - Re EDITRC: "If unset ``$HOME/.editrc'' is used."
+#       - Re EUSER: "If unset, it returns nothing."
+#       - Re HISTSIZE: "If unset, or set to an empty string, 100
+#       lines will be used."
+#       - Re HOSTNAME: "If unset, it returns nothing."
 #
 #     # Openbsd
 #     https://man.openbsd.org/sh -- shell built-in
+#       unset [-fv] name ...
+#         - Very brief description:
+#         - "-v   Treat name as a variable (the default)."
 #
 #     # Busybox
 #     https://man.archlinux.org/man/busybox.1.en#sh
