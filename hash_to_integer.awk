@@ -2,12 +2,29 @@
 # hash_to_integer.awk
 
 # (c) 2026, Wiley Young, MIT License
-#script_version=2026.12.27
+#script_version=2026.12.29
 
 # This script is expecting as input the output of a hash digest
 # command, such as \sum\. Intended to be written in POSIX-2024 \awk\.
+# Due to limitations of the language, if duplicate outputs are to be
+# avoided, then the script can only be executed once per second.
 #
-#  Usage: echo 1234567890 | sum | awk -f ./hash_to_integer.awk
+#  Usage: echo 1234567890 | sum | awk --posix -f ./hash_to_integer.awk
+
+
+# Testing
+#
+#   Testing commands:
+#     - Running as quickly as possible.
+#         clear; reset; POSIXLY_CORRECT=Yes; runcom(){ echo 1234567890 | sum | awk --posix -f ./hash_to_integer.awk;}; for ((iI=0;iI<=1000000;iI++)); do printf '%-09d,  %-12d,  %-20s,  ' "${iI}" "$(date +%s)" "${EPOCHREALTIME}"; runcom; done | tee ~/log.d/log__fast__hash-to-integer.awk; echo
+#     - Running slowly.
+#         clear; reset; POSIXLY_CORRECT=Yes; runcom(){ echo 1234567890 | sum | awk --posix -f ./hash_to_integer.awk;}; for ((iI=0;iI<=1000000;iI++)); do printf '%-05d,  %-12d,  %-20s,  ' "${iI}" "$(date +%s)" "${EPOCHREALTIME}"; runcom; sync -f; sleep 2; done | tee ~/log.d/log__slow__hash-to-integer.awk; echo
+#
+#   Analytic commands:
+#     - What is the ratio of duplicate outputs per total number of execution cycles?
+#
+# 2026-12-29, Fedora 45, gawk 5.4.1
+#
 
 
 ### User defined functions.
