@@ -6,7 +6,7 @@
 
 # This script is expecting as input the output of a hash digest
 # command, such as \sum\. Intended to be written in POSIX-2024 \awk\,
-# but written in GAWK. Due to limitations of the language, if
+# but written under GAWK. Due to limitations of the language, if
 # duplicate outputs are to be avoided, then the script can only be
 # executed once per second.
 #
