@@ -11,15 +11,15 @@
 #
 #                                 Program
 #                                 =======
-#  Usage: echo 1234567890 | sum | gawk         --posix -f ./hash-to-integer.awk  # Fedora
+#  Usage: echo 1234567890 | sum | gawk         --posix -f ./hash-to-integer.awk  # Fedora 45
 #
-#  Usage: echo 1234567890 | sum | goawk        --posix -f ./hash-to-integer.awk  # Debian
+#  Usage: echo 1234567890 | sum | goawk        --posix -f ./hash-to-integer.awk  # Debian 13
 #  
-#  Usage: echo 1234567890 | sum | mawk         --posix -f ./hash-to-integer.awk  # Debian
+#  Usage: echo 1234567890 | sum | mawk         --posix -f ./hash-to-integer.awk  # Debian 13
 #  
-#  Usage: echo 1234567890 | sum | nawk         --posix -f ./hash-to-integer.awk  # Fedora
+#  Usage: echo 1234567890 | sum | nawk                 -f ./hash-to-integer.awk  # Fedora 45
 #  
-#  Usage: echo 1234567890 | sum | original-awk --posix -f ./hash-to-integer.awk  # Debian
+#  Usage: echo 1234567890 | sum | original-awk --posix -f ./hash-to-integer.awk  # Debian 13
 
 
 # Testing
