@@ -14,7 +14,7 @@ set -Cue
 
 base_url="https://raw.githubusercontent.com/wileyhy/Scripts/refs/heads/main/"
 script_name="${0##*/}"
-script_version=2026.12.29
+script_version=2026.12.30
 usage=$( cat << EOF
 ${script_name}:
 A simple wrapper around \\wget\\; v.${script_version}.
