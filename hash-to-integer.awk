@@ -39,7 +39,7 @@
 #
 #     - Does output contain any non-integer characters?
 #
-#         awk -F',' 'BEGIN{ rc = 0 }; { if($4 ~ /[~[0-9 ]]/) { rc++; print $4 } }; END{ print "rc: ", rc }' ~/log.d/log__fast__hash-to-integer.awk
+#         awk -F',' 'BEGIN{ count = 0 }; { if($4 ~ /[~[0-9 ]]/) { count++; print $4 } }; END{ print "count: ", count }' ~/log.d/log__fast__hash-to-integer.awk
 #
 #     - What is the ratio of duplicate outputs per total number of execution cycles?
 #
