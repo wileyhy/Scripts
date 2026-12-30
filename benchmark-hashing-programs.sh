@@ -1,9 +1,9 @@
 #!/bin/sh
 # benchmark-hashing-programs.sh
-# shellcheck disable=SC2292,SC2311
+# shellcheck disable=SC2292,SC2311,SC2236,SC2221,SC2222
 #
 #   Script is finished - 28 Oct 2026 WY
-    script_version="2026.12.27"
+    script_version="2026.12.29"
 
 target_file_size=1024 # Size of the file to be hashed repeatedly.
 iterations=100        # Number of such iterations.
@@ -267,7 +267,7 @@ then
         printf '%s\n' "${usage_message}"
         exit 1
         ;;
-      --[Vv]ersion | --[Vv]ers* | -V | -*V* )
+      --[Vv]ersion | --[Vv]* | -V | -*V* )
         #: "\\case\\ branch: --version"
         printf '%s: Version: %s\n' \
           "${special_parameter_zero}" "${script_version=}"
@@ -287,9 +287,6 @@ then
       -*[It]* | -*[It]*[It]* )
         enable_terse_output=Yes
         use_insecure_hashes=Yes
-        continue
-        ;;
-      * )
         continue
         ;;
       #--urandom | --u* | -U )
@@ -313,6 +310,26 @@ then
         #: "\\case\\ branch: --filename"
         #continue
         #;;
+      -- )
+        #printf '%s\n' "branch \\--\\"
+        #exit 1
+        continue
+        ;;
+      -* | --* )
+        #: "\\case\\ branch: --help"
+        #printf '%s\n' "branch \\--*\\"
+        printf '%s\n' "${usage_message}"
+        exit 1
+        ;;
+      #-* )
+        #: "\\case\\ branch: --help"
+        #printf '%s\n' "branch \\-*\\"
+        #printf '%s\n' "${usage_message}"
+        #exit 1
+        #;;
+      * )
+        continue
+        ;;
     esac
   done
 #else : "f:$?:${LINENO}" #>
