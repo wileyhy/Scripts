@@ -32,7 +32,7 @@
 #
 #     - Running slowly.
 #
-#         clear; reset; POSIXLY_CORRECT=Yes; runcom(){ echo 1234567890 | sum | awk --posix -f ./hash-to-integer.awk;}; for ((iI=1;iI<=1000000;iI++)); do printf '%-05d,  %-12d,  %-20s,  ' "${iI}" "$(date +%s)" "${EPOCHREALTIME}"; runcom; sync -f; sleep 2; done | tee ~/log.d/log__slow__hash-to-integer.awk; echo
+#         clear; reset; POSIXLY_CORRECT=Yes; runcom(){ echo 1234567890 | sum | awk --posix -f ./hash-to-integer.awk;}; for ((iI=1;iI<=1000000;iI++)); do printf '%-09d,  %-12d,  %-20s,  ' "${iI}" "$(date +%s)" "${EPOCHREALTIME}"; runcom; sync -f; sleep 2; done | tee ~/log.d/log__slow__hash-to-integer.awk; echo
 #
 #
 #   Analytic commands:
