@@ -3,7 +3,7 @@
 # shellcheck disable=SC2319,SC2312
 
   # Script is finished.
-  #script_version="2026.12.28"
+  #script_version="2026.12.30"
   # (c) 2025-2026, Wiley Young, MIT License
 
 ##> Debug
