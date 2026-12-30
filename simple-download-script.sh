@@ -104,7 +104,7 @@ fi
 if __negate_exit_code_of_command__ wget "${url}"
 then
   #: "f:!:${LINENO}" #>
-  printf '\wget\ failed.\n'
+  printf '  %s: \wget\ failed.\n' "${script_name}"
   exit 4
 #else : "t:!:${LINENO}" #>
 fi
