@@ -19,8 +19,8 @@ usage=$( cat << EOF
 ${script_name}:
 # A simple wrapper around \\wget\\; v.${script_version}.
 #
-#     Usage: ./${script_name}                # Prints this message.
-#            ./${script_name} [name of file] # Downloads file.
+#     Usage: ./${script_name}        # Prints this message.
+#            ./${script_name} [FILE] # Downloads file.
 #
 #         Input can be just one of:
 #             - README.md
