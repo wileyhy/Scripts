@@ -9,7 +9,17 @@
 # Due to limitations of the language, if duplicate outputs are to be
 # avoided, then the script can only be executed once per second.
 #
-#  Usage: echo 1234567890 | sum | awk --posix -f ./hash-to-integer.awk
+#                                 Program
+#                                 =======
+#  Usage: echo 1234567890 | sum | gawk         --posix -f ./hash-to-integer.awk  # Fedora
+#
+#  Usage: echo 1234567890 | sum | goawk        --posix -f ./hash-to-integer.awk  # Debian
+#  
+#  Usage: echo 1234567890 | sum | mawk         --posix -f ./hash-to-integer.awk  # Debian
+#  
+#  Usage: echo 1234567890 | sum | nawk         --posix -f ./hash-to-integer.awk  # Fedora
+#  
+#  Usage: echo 1234567890 | sum | original-awk --posix -f ./hash-to-integer.awk  # Debian
 
 
 # Testing
