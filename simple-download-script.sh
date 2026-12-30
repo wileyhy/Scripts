@@ -17,23 +17,23 @@ script_name="${0##*/}"
 script_version=2026.12.29
 usage=$( cat << EOF
 ${script_name}:
-# A simple wrapper around \\wget\\; v.${script_version}.
-#
-#     Usage: ./${script_name}        # Prints this message.
-#            ./${script_name} [FILE] # Downloads file.
-#
-#         Input can be just one of:
-#             - README.md
-#             - benchmark-hashing-programs.sh
-#             - candr.sh
-#             - fake-prng.bash
-#             - hash_to_integer.awk
-#             - ${script_name}
-# Note,
-#       \\wget\\ will not overwrite an existing file; it will just
-#   append a digit to the end of an identical new file, eg,
-#   \\candr.sh\\ would be saved as \\candr.sh.1\\.
-#
+A simple wrapper around \\wget\\; v.${script_version}.
+
+    Usage: ./${script_name}        # Prints this message.
+           ./${script_name} [FILE] # Downloads file.
+
+        Input can be just one of:
+            - README.md
+            - benchmark-hashing-programs.sh
+            - candr.sh
+            - fake-prng.bash
+            - hash_to_integer.awk
+            - ${script_name}
+  Note,
+      \\wget\\ will not overwrite an existing file; it will just
+  append a digit to the end of an identical new file, eg,
+  \\candr.sh\\ would be saved as \\candr.sh.1\\.
+
 EOF
 )
 
