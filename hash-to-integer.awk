@@ -2,7 +2,7 @@
 # hash-to-integer.awk
 
 # (c) 2026, Wiley Young, MIT License
-#script_version=2026.12.29
+#script_version=2026.12.30
 
 # This script is expecting as input the output of a hash digest
 # command, such as \sum\. Intended to be written in POSIX-2024 \awk\,
