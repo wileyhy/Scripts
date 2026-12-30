@@ -45,10 +45,10 @@ _remove_data_files_()
       #: t #>
       if ! rm -- "${FF}";
       then
-        #: "!f:$?" #>
+        #: "f:!" #>
         printf '\n\tCommand \rm\ failed; exiting.'
         exit "${LINENO}"
-      #else : "!t:$?" #>
+      #else : "t:!" #>
       fi
     #else : "f:$?" #>
     fi
@@ -202,10 +202,10 @@ do
   #:;: "Dividend should not be all zeros."
   if (( dividend == 0 ))
   then
-    #: "!f:$?" #>
+    #: t #>
     echo error
     exit "${LINENO}"
-  #else : "!t:$?" #>
+  #else : "f:$?" #>
   fi
 
     #declare -p dividend
@@ -213,10 +213,10 @@ do
   #:;: "Dividend must have at least 2 characters length."
   if (( 1 >= ${#dividend} ))
   then
-    #: "!f:$?" #>
+    #: t #>
     echo error
     exit "${LINENO}"
-  #else : "!t:$?" #>
+  #else : "f:$?" #>
   fi
 
     #divisor=0 #>
@@ -259,10 +259,10 @@ do
   if ! printf '%s' "${divisor}" \
     | grep -E '^[0-9]+$' >/dev/null
   then
-    #: "!f$?" #>
+    #: "f:!" #>
     echo error
     exit "${LINENO}"
-  #else : "!t:$?" #>
+  #else : "t:!" #>
   fi
 
 
