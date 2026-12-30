@@ -147,8 +147,9 @@ BEGIN {
   #printf("%s\n", yY) #>
 
   # Remove hyphens, possibly from negative numbers due to integer
-  # overflow.
-  gsub( /[-]/, "", yY )
+  # overflow; also remove \.\, \e\, and \+\ due to \\nawk\\
+  # printing numbers in scientific notation.
+  gsub( /[-.e+]/, "", yY )
   #printf("yY:%s\n\n", yY) #>
   #printf("%s\n", yY) #>
 
