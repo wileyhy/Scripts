@@ -46,7 +46,7 @@ if __negate_exit_code_of_command__ command -v wget >/dev/null
 then
   #: "f:!:${LINENO}" #>
   printf '  %s: \wget\ is required.\n' "${script_name}"
-  exit 2
+  exit 1
 #else : "t:!:${LINENO}" #>
 fi
 
@@ -90,13 +90,13 @@ then
       ;;
     --help | -h | * )
       printf '%s\n' "${usage}"
-      exit 1
+      exit 2
       ;;
   esac
 else
   #: "f:$?:${LINENO}" #>
   printf '%s\n' "${usage}"
-  exit 1
+  exit 3
 fi
 
 
@@ -105,7 +105,7 @@ if __negate_exit_code_of_command__ wget "${url}"
 then
   #: "f:!:${LINENO}" #>
   printf '\wget\ failed.\n'
-  exit 3
+  exit 4
 #else : "t:!:${LINENO}" #>
 fi
 
