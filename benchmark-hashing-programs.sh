@@ -184,14 +184,15 @@ then
   program_3=$( __printf_sed__ 4 ) # 4th
 else
   : "f:$?:${LINENO}" #>
-  use_insecure_hashes=Yes # For use in the benchmark comparisons 
-                          # later in the script.
+  # For use in the benchmark comparisons 
+  # later in the script.
+  use_insecure_hashes=Yes
 
   if [ $# -ge 1 ]
   then
     : "t:$?:${LINENO}" #>
-    program_0=$( __printf_sed__ 1 ) # All x4 get the 1st program
-                                    # on the list.
+    # All x4 get the 1st program on the list.
+    program_0=$( __printf_sed__ 1 )
     program_1=$( __printf_sed__ 1 )
     program_2=$( __printf_sed__ 1 )
     program_3=$( __printf_sed__ 1 )
@@ -202,10 +203,13 @@ else
   fi
 fi
 
-arg__cut_c="3-10" # The integer range for \cut -c\
-iI=7              # An iterator variable to give some variation to
-                  # the output in case there\s only one hash program
-                  # available.
+# The integer range for \cut -c\
+arg__cut_c="3-10"
+
+# An iterator variable to give some variation to
+# the output in case there\s only one hash program
+# available.
+iI=7
 
 : "Function definition: __cut_sed__"
 # Centralized defining of \sed\ expressions, for consistency.
