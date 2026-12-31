@@ -73,8 +73,9 @@ set -C # Noclobber (Do not remove)
 
 # Variables
 #
-enable_terse_output=No # Vebose output is the default
-  #: Dollar #>
+# Vebose output is the default
+enable_terse_output=No
+  #: "Dollar: $$" #>
   #: "$( readlink /proc/$$/exe )" #>
   #>
   #> These forms worked with both \bash\ and \ksh93\.
@@ -83,7 +84,9 @@ enable_terse_output=No # Vebose output is the default
   #>            ./script.sh       with  #!/bin/env bash
   #>            ./script.sh       with  #!/bin/bash
 
-interpreter=$( readlink /proc/$$/exe ) # For use in terse output.
+# For use in terse output.
+interpreter=$( readlink /proc/$$/exe )
+
 usage_message=$(
 cat <<-\EOF
   Usage:
@@ -106,10 +109,13 @@ EOF
         #--size-file   | -s      Size of test file in bytes; can be a
                                   #list separated by commas
 
-special_parameter_zero=${0##*/} # For use in error messages. 
-use_insecure_hashes=No          # Known insecure will be used
-                                # automatically if no other hashes
-                                # are available.
+# For use in error messages.
+special_parameter_zero=${0##*/}
+
+# Known insecure will be used
+# automatically if no other hashes
+# are available.
+use_insecure_hashes=No
 
 # Make sure at least one known hash program exists on disk.
 #
